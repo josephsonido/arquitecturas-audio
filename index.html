@@ -55,7 +55,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 main{max-width:calc(var(--ancho-max) + 2 * var(--pad));margin:0 auto;padding:56px var(--pad) 80px}
 .avatar{display:block;width:144px;height:144px;border-radius:50%;object-fit:cover;margin:0 0 22px;
   box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent);transition:transform .2s,box-shadow .2s}
-.avatar-link{display:inline-block;border-radius:50%;margin:0 0 22px}
+.avatar-link{display:inline-block;border-radius:50%;flex:none}
+/* Foto a la izquierda y título a su derecha, centrado en altura */
+.cabecera{display:flex;align-items:center;gap:32px;margin:0 0 22px}
+.cabecera h1{margin:0}
+@media (max-width:600px){
+  .cabecera{gap:14px}
+  .cabecera .avatar{width:68px;height:68px}
+  .cabecera h1{font-size:1.35rem;line-height:1.22}
+}
 .avatar-link .avatar{margin:0}
 .avatar-link:hover .avatar,.avatar-link:focus-visible .avatar{transform:scale(1.04);box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--accent)}
 .autor-link{color:var(--text);text-decoration:none;border-bottom:1px solid var(--accent)}
@@ -109,10 +117,12 @@ footer{width:calc(100% - 2 * var(--pad));max-width:var(--ancho-max);margin:0 aut
 <main>
 <article>
 <header>
+<div class="cabecera">
   <a class="avatar-link" href="https://www.linkedin.com/in/josemiguelguijarro/" target="_blank" rel="author noopener" title="Ver perfil en LinkedIn">
     <img class="avatar" src="foto-perfil.png" width="144" height="144" alt="Foto de perfil de José Miguel Guijarro en LinkedIn">
   </a>
   <h1>Arquitecturas de audio para entornos de máxima exigencia: grandes eventos, broadcast crítico y lugares de culto.</h1>
+</div>
   <p class="meta">Por <a class="autor-link" href="https://www.linkedin.com/in/josemiguelguijarro/" target="_blank" rel="author noopener" title="Ver perfil en LinkedIn"><strong>José Miguel Guijarro</strong></a> · <time datetime="2026-12-06">6 de diciembre de 2026</time></p>
 </header>
 
