@@ -15,14 +15,25 @@
 <!-- <meta property="og:image" content="https://TUUSUARIO.github.io/REPO/portada.jpg"> -->
 <!-- <meta property="og:url" content="https://TUUSUARIO.github.io/REPO/"> -->
 <style>
+/* Carlito: alternativa libre (SIL OFL, ver fonts/OFL-Carlito.txt) métricamente compatible con Calibri.
+   Solo se descarga si el dispositivo del lector no tiene Calibri instalada. */
+@font-face{font-family:"Carlito";font-style:normal;font-weight:400;font-display:swap;
+  src:local("Carlito"),url("fonts/carlito-400.woff2") format("woff2")}
+@font-face{font-family:"Carlito";font-style:normal;font-weight:700;font-display:swap;
+  src:local("Carlito Bold"),url("fonts/carlito-700.woff2") format("woff2")}
+@font-face{font-family:"Carlito";font-style:italic;font-weight:400;font-display:swap;
+  src:local("Carlito Italic"),url("fonts/carlito-400-italic.woff2") format("woff2")}
+@font-face{font-family:"Carlito";font-style:italic;font-weight:700;font-display:swap;
+  src:local("Carlito Bold Italic"),url("fonts/carlito-700-italic.woff2") format("woff2")}
 :root{
   --bg:#fbfaf7; --surface:#ffffff; --text:#1d2127; --muted:#5d6672; --line:#e3e0d8;
   --accent:#0f6b6b; --accent-soft:#e3f1ef; --mark:#fff3d6; --mark-line:#e6b94d;
   --pad:clamp(20px,5vw,96px);       /* margen lateral mínimo */
   --ancho-max:1040px;               /* ancho máximo del texto (súbelo o bájalo a tu gusto) */
   --marca-opacidad:.07;             /* intensidad de la marca de agua (0 = invisible) */
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  /* Toda la página en Calibri; si no está instalada, Carlito (incluida en sitio/fonts) */
+  --sans:Calibri,Carlito,"Segoe UI",Arial,sans-serif;
+  --serif:var(--sans);
 }
 @media (prefers-color-scheme:dark){
   :root{
