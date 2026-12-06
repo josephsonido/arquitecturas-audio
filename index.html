@@ -30,7 +30,8 @@
   --accent:#0f6b6b; --accent-soft:#e3f1ef; --mark:#fff3d6; --mark-line:#e6b94d;
   --pad:clamp(20px,5vw,96px);       /* margen lateral mínimo */
   --ancho-max:1040px;               /* ancho máximo del texto (súbelo o bájalo a tu gusto) */
-  --marca-opacidad:.07;             /* intensidad de la marca de agua (0 = invisible) */
+  --marca-opacidad:.25;             /* intensidad de la marca de agua (0 = invisible) */
+  --marca-filtro:grayscale(1) invert(1); /* modo claro: la imagen oscura se invierte */
   /* Toda la página en Calibri; si no está instalada, Carlito (incluida en sitio/fonts) */
   --sans:Calibri,Carlito,"Segoe UI",Arial,sans-serif;
   --serif:var(--sans);
@@ -39,16 +40,17 @@
   :root{
     --bg:rgba(0,0,0,.96); --surface:#1b1f24; --text:#e6e8eb; --muted:#9aa3ad; --line:#2c323a;
     --accent:#5cc4bd; --accent-soft:#1d3433; --mark:#2f2816; --mark-line:#a9862f;
-    --marca-opacidad:.06;
+    --marca-opacidad:.5;
+    --marca-filtro:grayscale(1);
   }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg)}
 body{margin:0;color:var(--text);font:18px/1.7 var(--sans);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-/* Marca de agua: coloca la imagen como sitio/fondo.jpg. Si no existe, no se muestra nada. */
+/* Marca de agua: imagen sitio/fondo.png. Si no existe, no se muestra nada. */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:url("fondo.jpg") center/cover no-repeat;opacity:var(--marca-opacidad);filter:grayscale(1)}
+  background:url("fondo.png") center/cover no-repeat;opacity:var(--marca-opacidad);filter:var(--marca-filtro)}
 #progreso{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:10}
 main{max-width:calc(var(--ancho-max) + 2 * var(--pad));margin:0 auto;padding:56px var(--pad) 80px}
 .avatar{display:block;width:144px;height:144px;border-radius:50%;object-fit:cover;margin:0 0 22px;
