@@ -18,7 +18,8 @@
 :root{
   --bg:#fbfaf7; --surface:#ffffff; --text:#1d2127; --muted:#5d6672; --line:#e3e0d8;
   --accent:#0f6b6b; --accent-soft:#e3f1ef; --mark:#fff3d6; --mark-line:#e6b94d;
-  --maxw:760px;
+  --pad:clamp(20px,5vw,96px);       /* margen lateral: el texto ocupa el resto del ancho */
+  --marca-opacidad:.07;             /* intensidad de la marca de agua (0 = invisible) */
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
 }
@@ -26,28 +27,34 @@
   :root{
     --bg:#14171b; --surface:#1b1f24; --text:#e6e8eb; --muted:#9aa3ad; --line:#2c323a;
     --accent:#5cc4bd; --accent-soft:#1d3433; --mark:#2f2816; --mark-line:#a9862f;
+    --marca-opacidad:.06;
   }
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:18px/1.7 var(--sans);
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;color:var(--text);font:18px/1.7 var(--sans);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* Marca de agua: coloca la imagen como sitio/fondo.jpg. Si no existe, no se muestra nada. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:url("fondo.jpg") center/cover no-repeat;opacity:var(--marca-opacidad);filter:grayscale(1)}
 #progreso{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:10}
-main{max-width:var(--maxw);margin:0 auto;padding:56px 22px 80px}
+main{padding:56px var(--pad) 80px}
 .eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 14px}
 h1{font-family:var(--serif);font-size:clamp(1.9rem,4.6vw,2.7rem);line-height:1.18;margin:0 0 18px;font-weight:700}
 .meta{color:var(--muted);font-size:.92rem;margin:0 0 36px;padding-bottom:22px;border-bottom:1px solid var(--line)}
 h2{font-family:var(--serif);font-size:1.6rem;line-height:1.3;margin:64px 0 16px;padding-top:12px;border-top:2px solid var(--text)}
 h3{font-size:1.15rem;margin:40px 0 10px;color:var(--accent)}
-p{margin:0 0 1.15em;hyphens:auto}
+p{margin:0 0 1.15em;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.meta,.eyebrow,.pendiente{text-align:left}
 p.lead{font-size:1.2rem;line-height:1.65}
 strong{font-weight:650}
 a{color:var(--accent);text-underline-offset:3px}
-nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 20px;margin:0 0 40px}
-nav.toc summary{cursor:pointer;font-weight:600;padding:10px 0}
-nav.toc ol{margin:4px 0 14px;padding-left:22px;font-size:.95rem}
-nav.toc li{margin:4px 0}
-.table-wrap{overflow-x:auto;margin:26px -22px 32px;padding:0 22px}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 24px;margin:64px 0 0}
+nav.toc h2{border:0;margin:0 0 8px;padding:0;font-size:1.25rem}
+nav.toc p{color:var(--muted);font-size:.92rem;margin:0 0 10px}
+nav.toc ol{margin:4px 0 4px;padding-left:22px;font-size:.95rem;columns:2 320px;column-gap:40px}
+nav.toc li{margin:4px 0;break-inside:avoid}
+.table-wrap{overflow-x:auto;margin:26px 0 32px}
 .table-wrap:focus{outline:2px solid var(--accent)}
 table{border-collapse:collapse;width:100%;min-width:640px;font-size:.84rem;line-height:1.45;background:var(--surface)}
 th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
@@ -57,9 +64,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
 .autor{background:var(--surface);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:18px 22px;margin:0 0 40px}
 .autor h2,.cierre h2{border:0;margin-top:0;padding-top:0;font-size:1.25rem}
 .pendiente{background:var(--mark);border:1px dashed var(--mark-line);border-radius:8px;padding:12px 16px;font-size:.92rem;color:var(--muted)}
-.fuentes ol{font-size:.9rem;padding-left:22px}
-.fuentes li{margin:6px 0;word-break:break-word}
-footer{max-width:var(--maxw);margin:0 auto;padding:28px 22px 60px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer{margin:0 var(--pad);padding:28px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 @media (max-width:600px){body{font-size:17px}main{padding-top:36px}h2{font-size:1.4rem}}
 @media print{#progreso,nav.toc{display:none}body{background:#fff;color:#000;font-size:11pt}
   .table-wrap{overflow:visible;margin:12px 0}table{min-width:0}h2{break-after:avoid}tr{break-inside:avoid}}
@@ -72,30 +77,13 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px 22px 60px;border-top:1px
 <header>
   <p class="eyebrow">Investigación técnica · Audio profesional</p>
   <h1>Arquitecturas de audio para entornos de máxima exigencia: grandes eventos, broadcast crítico y lugares de culto</h1>
-  <p class="meta">Por <strong>[TU NOMBRE]</strong> · [FECHA] · Lectura de unos 20 minutos</p>
+  <p class="meta">Por <strong>[TU NOMBRE]</strong> · [FECHA]</p>
 </header>
 
 <section class="autor" id="prologo">
   <h2>Prólogo</h2>
-  <p class="pendiente">PENDIENTE: prólogo del autor. Por qué y para quién he escrito este documento, y en qué fuentes se basa.</p>
+  <p class="pendiente">PENDIENTE: prólogo del autor. Por qué y para quién he escrito este documento.</p>
 </section>
-
-<nav class="toc" aria-label="Índice">
-  <details open>
-    <summary>Índice</summary>
-    <ol>
-<li><a href="#como-se-estructura-realmente-un-sistema-de-maxima-criticidad">Cómo se estructura realmente un sistema de máxima criticidad</a></li>
-<li><a href="#grandes-eventos-deportivos-juegos-olimpicos-y-super-bowl">Grandes eventos deportivos: Juegos Olímpicos y Super Bowl</a></li>
-<li><a href="#eventos-religiosos-culturales-y-grandes-concentraciones">Eventos religiosos, culturales y grandes concentraciones</a></li>
-<li><a href="#cobertura-electoral">Cobertura electoral</a></li>
-<li><a href="#grandes-lugares-de-culto-inteligibilidad-antes-que-potencia">Grandes lugares de culto: inteligibilidad antes que potencia</a></li>
-<li><a href="#que-ensenan-estos-sistemas-a-un-disenador-o-integrador">Qué enseñan estos sistemas a un diseñador o integrador</a></li>
-<li><a href="#conclusion">Conclusión</a></li>
-      <li><a href="#cierre">Una reflexión personal</a></li>
-      <li><a href="#fuentes">Fuentes</a></li>
-    </ol>
-  </details>
-</nav>
 
 <p class="lead">No existe un “sistema de audio de gran evento único”. En los despliegues realmente extremos aparecen <strong>varias infraestructuras de audio superpuestas</strong>, cada una optimizada para un problema diferente: refuerzo sonoro al público, mezcla de programa para televisión y radio, contribución desde recintos remotos, distribución a titulares de derechos, intercom, monitorado e IEM, traducción/interpretación, paging y evacuación, y en ocasiones reproducción inmersiva. Pretender resolver todas esas funciones con una sola red, un único reloj o un único protocolo suele ser una mala arquitectura. Las soluciones usadas en los Juegos Olímpicos, el Super Bowl, la Jornada Mundial de la Juventud de Lisboa o las grandes catedrales modernas muestran precisamente lo contrario: <strong>segmentación funcional, gateways entre dominios, redundancia independiente y una combinación pragmática de tecnologías abiertas y propietarias</strong>.</p>
 <p>Tampoco hay correlación directa entre tamaño de audiencia y número de canales utilizados. Una misa para 1,5 millones de personas puede necesitar relativamente pocos canales de entrada, pero una infraestructura gigantesca de distribución, retardos y monitorización. Una producción olímpica con poca audiencia dentro de un recinto puede, por el contrario, utilizar decenas de micrófonos de efectos, feeds discretos, stems, comentarios, clean feeds y canales inmersivos. La Jornada Mundial de la Juventud de Lisboa 2023 es un ejemplo extremo del primer caso: 109 torres de PA, unos 1.100 recintos, 103 km de fibra y más de 300 switches para cubrir unas 100 hectáreas a lo largo de unos 3,5 km, mientras que para broadcast se desplegaron más de 1.600 micrófonos de 40 modelos distintos solamente en Beijing 2022.</p>
@@ -214,18 +202,22 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px 22px 60px;border-top:1px
   <p class="pendiente">PENDIENTE: comentario personal de cierre y pregunta abierta para la conversación en LinkedIn.</p>
 </section>
 
-<section class="fuentes" id="fuentes">
-  <h2>Fuentes</h2>
-  <p class="pendiente">PENDIENTE: completar con el resto de las fuentes de la investigación. Las siguientes ya están verificadas:</p>
+<nav class="toc" id="indice" aria-labelledby="indice-titulo">
+  <h2 id="indice-titulo">Índice</h2>
+  <p>Para volver a cualquier parte del documento:</p>
   <ol>
-    <li>L-Acoustics. Nota de prensa sobre la Jornada Mundial de la Juventud de Lisboa 2023 (Pixel Light). <a href="https://www.l-acoustics.com/?p=52602">l-acoustics.com</a></li>
-    <li>ProSoundWeb. <em>Pixel Light Deploys L-Acoustics In Support Of World Youth Day In Lisbon</em>. <a href="https://www.prosoundweb.com/pixel-light-deploys-l-acoustics-in-support-of-world-youth-day-in-lisbon/">prosoundweb.com</a></li>
-    <li>Clair Global. Super Bowl LIX. <a href="https://www.clairglobal.com/press-articles/super-bowl-lix">clairglobal.com</a></li>
-    <li>Focusrite. <em>ATK Returns to RedNet for Super Bowl LIX at Caesars Superdome</em>. <a href="https://us.focusrite.com/articles/atk-returns-to-rednet-for-super-bowl-lix-at-caesars-superdome/">focusrite.com</a></li>
-    <li>Focusrite. <em>Focusrite RedNet powers live sound at Super Bowl LX</em>. <a href="https://us.focusrite.com/articles/focusrite-rednet-powers-live-sound-at-super-bowl-LX/">focusrite.com</a></li>
-    <li>Fast and Wide. <em>World Service votes for Dante on US election</em> (2016). <a href="https://www.fast-and-wide.com/faw-news/fast-news/9067-bbc-world-service">fast-and-wide.com</a></li>
+    <li><a href="#prologo">Prólogo</a></li>
+<li><a href="#como-se-estructura-realmente-un-sistema-de-maxima-criticidad">Cómo se estructura realmente un sistema de máxima criticidad</a></li>
+<li><a href="#grandes-eventos-deportivos-juegos-olimpicos-y-super-bowl">Grandes eventos deportivos: Juegos Olímpicos y Super Bowl</a></li>
+<li><a href="#eventos-religiosos-culturales-y-grandes-concentraciones">Eventos religiosos, culturales y grandes concentraciones</a></li>
+<li><a href="#cobertura-electoral">Cobertura electoral</a></li>
+<li><a href="#grandes-lugares-de-culto-inteligibilidad-antes-que-potencia">Grandes lugares de culto: inteligibilidad antes que potencia</a></li>
+<li><a href="#que-ensenan-estos-sistemas-a-un-disenador-o-integrador">Qué enseñan estos sistemas a un diseñador o integrador</a></li>
+<li><a href="#conclusion">Conclusión</a></li>
+    <li><a href="#cierre">Una reflexión personal</a></li>
   </ol>
-</section>
+</nav>
+
 </article>
 </main>
 <footer>
